@@ -1,0 +1,80 @@
+{
+    "name": "hardimpactdev/orbit-laravel",
+    "description": "Orbit companion package for Laravel: stateless Varnish edge caching, query presets, xkey tag invalidation, and Artisan purge tooling.",
+    "keywords": [
+        "laravel",
+        "orbit",
+        "varnish",
+        "edge-cache",
+        "http-cache",
+        "xkey",
+        "inertia"
+    ],
+    "homepage": "https://github.com/hardimpactdev/orbit-laravel",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Nick Retel",
+            "email": "nick@hardimpact.dev",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.5",
+        "illuminate/console": "^13.0",
+        "illuminate/contracts": "^13.0",
+        "illuminate/database": "^13.0",
+        "illuminate/http": "^13.0",
+        "illuminate/routing": "^13.0",
+        "illuminate/support": "^13.0",
+        "illuminate/testing": "^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.13",
+        "laravel/pint": "^1.32",
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^5.3"
+    },
+    "suggest": {
+        "inertiajs/inertia-laravel": "Automatically adds Vary: X-Inertia, X-Inertia-Version on edge-cached responses."
+    },
+    "autoload": {
+        "psr-4": {
+            "HardImpact\\Orbit\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HardImpact\\Orbit\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "HardImpact\\Orbit\\OrbitServiceProvider"
+            ],
+            "aliases": {
+                "EdgeCache": "HardImpact\\Orbit\\Facades\\EdgeCache"
+            }
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "format": "pint",
+        "check": [
+            "pint --test",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
